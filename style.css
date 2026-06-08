@@ -1,0 +1,243 @@
+/* ==========================
+   GLOBAL STYLES
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a,
+        #2563eb
+    );
+    overflow:hidden;
+}
+
+/* ==========================
+   BACKGROUND EFFECT
+========================== */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    top:-150px;
+    left:-150px;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    bottom:-120px;
+    right:-120px;
+}
+
+/* ==========================
+   LOGIN CARD
+========================== */
+
+.wrapper{
+    width:100%;
+    max-width:450px;
+    padding:20px;
+}
+
+.login-card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:#fff;
+    animation:fadeIn 1s ease;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo h1{
+    letter-spacing:3px;
+    font-size:32px;
+}
+
+/* ==========================
+   INPUTS
+========================== */
+
+.input-group{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    outline:none;
+    font-size:16px;
+}
+
+.input-group label{
+    position:absolute;
+    left:15px;
+    top:15px;
+    color:#ddd;
+    transition:0.3s;
+    pointer-events:none;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label{
+    top:-10px;
+    left:10px;
+    font-size:12px;
+    background:#2563eb;
+    padding:2px 8px;
+    border-radius:4px;
+}
+
+/* ==========================
+   OPTIONS
+========================== */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.options a{
+    color:#fff;
+    text-decoration:none;
+}
+
+.options a:hover{
+    text-decoration:underline;
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#ffffff;
+    color:#1e3a8a;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+    background:#dbeafe;
+}
+
+/* ==========================
+   SOCIAL LOGIN
+========================== */
+
+.social-login{
+    text-align:center;
+    margin-top:25px;
+}
+
+.social-login p{
+    margin-bottom:15px;
+}
+
+.social-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.social-buttons button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.social-buttons button:hover{
+    transform:scale(1.05);
+}
+
+/* ==========================
+   REGISTER
+========================== */
+
+.register{
+    text-align:center;
+    margin-top:20px;
+}
+
+.register a{
+    color:#fff;
+    font-weight:bold;
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:500px){
+
+    .login-card{
+        padding:25px;
+    }
+
+    .options{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .social-buttons{
+        flex-direction:column;
+    }
+}
